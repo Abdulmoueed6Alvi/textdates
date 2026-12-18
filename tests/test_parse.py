@@ -42,7 +42,8 @@ def one(text, **kw):
         ("December 2027", datetime(2027, 12, 1)),
         ("2027-04-01", datetime(2027, 4, 1)),
         ("04/05/2027", datetime(2027, 4, 5)),
-        ("4.5.27", datetime(2027, 4, 5)),
+        ("4.5.2027", datetime(2027, 4, 5)),
+        ("4/5/27", datetime(2027, 4, 5)),
         ("3 days ago", datetime(2027, 2, 28)),
         ("in two weeks", datetime(2027, 3, 17)),
         ("a month from now", datetime(2027, 4, 3)),
@@ -142,6 +143,7 @@ def test_ranges(text, start, end):
         "march forward",
         "1/2 cup of sugar",
         "version 1.2.3",
+        "version 1.2.33",
         "pi is 3.14",
         "the morning was cold",
         "it costs 5.10",
@@ -183,6 +185,11 @@ def test_invalid_dates_are_skipped():
 def test_month_end_clamping():
     ref = datetime(2027, 1, 31)
     assert parse_date("in 1 month", ref) == datetime(2027, 2, 28)
+
+
+def test_huge_durations_are_skipped():
+    assert parse("in 99999 years", REF) == []
+    assert parse("in 999999999999 days", REF) == []
 
 
 def test_parse_date_none():

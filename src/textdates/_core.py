@@ -296,7 +296,10 @@ def _collect(text: str, ref: datetime, dayfirst: bool, prefer_future: bool) -> L
 
     for pattern, sign in ((_P_IN, 1), (_P_LATER, 1), (_P_AGO, -1)):
         for m in pattern.finditer(text):
-            moment, small = _shift(ref, m.group(1), sign)
+            try:
+                moment, small = _shift(ref, m.group(1), sign)
+            except (ValueError, OverflowError):
+                continue  # past year 9999
             t = _Tok(m.start(), m.end())
             if small:
                 t.moment = moment
@@ -309,12 +312,15 @@ def _collect(text: str, ref: datetime, dayfirst: bool, prefer_future: bool) -> L
         if mod == "this":
             continue  # "this week" has no single day
         sign = -1 if mod in ("last", "past", "previous") else 1
-        if unit == "week":
-            d = today + timedelta(days=7 * sign)
-        elif unit == "month":
-            d = _add_months(ref, sign).date()
-        else:
-            d = _add_months(ref, 12 * sign).date()
+        try:
+            if unit == "week":
+                d = today + timedelta(days=7 * sign)
+            elif unit == "month":
+                d = _add_months(ref, sign).date()
+            else:
+                d = _add_months(ref, 12 * sign).date()
+        except (ValueError, OverflowError):
+            continue
         toks.append(_Tok(m.start(), m.end(), day=d))
 
     for m in _P_WEEKDAY.finditer(text):
@@ -393,8 +399,8 @@ def _collect(text: str, ref: datetime, dayfirst: bool, prefer_future: bool) -> L
 
     for m in _P_SLASH.finditer(text):
         a, b, year = int(m.group(1)), int(m.group(3)), _full_year(m.group(4))
-        if m.group(2) == "-" and len(m.group(4)) == 2:
-            continue  # "12-05-27" is too ambiguous
+        if m.group(2) in "-." and len(m.group(4)) == 2:
+            continue  # "12-05-27" and "1.2.33" look like versions or codes
         month, day = (b, a) if dayfirst else (a, b)
         if month > 12 and day <= 12:
             month, day = day, month

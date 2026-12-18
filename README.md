@@ -35,7 +35,7 @@ pip install textdates
 | Casual | `now`, `today`, `tonight`, `tomorrow`, `yesterday`, `the day after tomorrow`, `last night`, `this morning` |
 | Weekdays | `Friday`, `on Wed`, `next Monday`, `last Friday`, `this Thursday`, `coming Tuesday` |
 | Month names | `March 5`, `Mar. 5th, 2029`, `5 March`, `the 21st of June 2026`, `Mon, Jan 4 2027`, `December 2027` |
-| Numeric | `2027-04-01`, `2027-04-01T09:30:00Z`, `04/05/2027`, `4.5.27` |
+| Numeric | `2027-04-01`, `2027-04-01T09:30:00Z`, `04/05/2027`, `4/5/27`, `4.5.2027` |
 | Times | `5pm`, `5:30 a.m.`, `17:45`, `noon`, `midnight`, `7 o'clock`, `tomorrow morning`, `Friday evening` |
 | Durations | `in 2 hours`, `in half an hour`, `in 2 hours and 15 minutes`, `3 days ago`, `a month from now`, `a couple of hours later` |
 | Relative | `next week`, `last month`, `next year` |
