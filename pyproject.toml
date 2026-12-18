@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "textdates"
+version = "0.1.0"
+description = "Find natural-language dates in text, with their positions: 'tomorrow at 5pm', 'next Friday', 'March 5-7', 'in 2 hours'."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Abdul Moueed Alvi" }]
+maintainers = [{ name = "Abdul Moueed Alvi" }]
+keywords = ["date", "parser", "natural language", "datetime", "nlp", "extract", "chrono", "time"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Linguistic",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Abdulmoueed6Alvi/textdates"
+Issues = "https://github.com/Abdulmoueed6Alvi/textdates/issues"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/textdates"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
